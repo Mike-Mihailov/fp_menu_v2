@@ -1,0 +1,15 @@
+services:
+  quickdine:
+    build: .
+    container_name: quickdine-app
+    ports:
+      - "8080:5000"
+    volumes:
+      - ./menu.json:/app/menu.json
+      - ./settings.json:/app/settings.json
+      - ./restaurant.db:/app/restaurant.db
+      - ./orders.json:/app/orders.json
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+    restart: unless-stopped

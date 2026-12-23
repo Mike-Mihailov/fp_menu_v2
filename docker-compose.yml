@@ -9,6 +9,7 @@ services:
       - ./settings.json:/app/settings.json
       - ./restaurant.db:/app/restaurant.db
       - ./orders.json:/app/orders.json
+      - ./users.json:/app/users.json
     environment:
       - NODE_ENV=production
       - PORT=5000

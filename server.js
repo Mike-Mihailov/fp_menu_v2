@@ -12,6 +12,91 @@ const MENU_FILE = path.join(__dirname, 'menu.json');
 const ORDERS_FILE = path.join(__dirname, 'orders.json');
 const SETTINGS_FILE = path.join(__dirname, 'settings.json');
 
+const USERS_FILE = path.join(__dirname, 'users.json');
+const activeSessions = new Map();
+
+function initUsers() {
+  const users = readJsonFile(USERS_FILE, []);
+  if (users.length === 0) {
+    writeJsonFile(USERS_FILE, [
+      { id: 'u_admin', username: 'admin', password: 'admin123', role: 'admin' }
+    ]);
+  }
+}
+initUsers();
+
+function getAuthUser(req) {
+  const auth = req.headers.authorization || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  return activeSessions.get(token) || null;
+}
+
+function requireRole(roles) {
+  return (req, res, next) => {
+    const user = getAuthUser(req);
+    if (!user) return res.status(401).json({ error: 'Authentication required' });
+    if (!roles.includes(user.role)) return res.status(403).json({ error: 'Insufficient permissions' });
+    req.user = user;
+    next();
+  };
+}
+
+app.post('/api/login', express.json(), (req, res) => {
+  const { username, password } = req.body;
+  const users = readJsonFile(USERS_FILE, []);
+  const found = users.find(u => u.username === username && u.password === password);
+  if (!found) {
+    return res.status(401).json({ error: 'Invalid username or password' });
+  }
+  const token = 'tok_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+  const sessionUser = { id: found.id, username: found.username, role: found.role };
+  activeSessions.set(token, sessionUser);
+  res.json({ token, user: sessionUser });
+});
+
+app.get('/api/me', (req, res) => {
+  const user = getAuthUser(req);
+  if (!user) return res.status(401).json({ error: 'Not logged in' });
+  res.json({ user });
+});
+
+app.get('/api/users', requireRole(['admin']), (req, res) => {
+  const users = readJsonFile(USERS_FILE, []).map(({ id, username, role }) => ({ id, username, role }));
+  res.json(users);
+});
+
+app.post('/api/users', express.json(), requireRole(['admin']), (req, res) => {
+  const { username, password, role } = req.body;
+  const validRoles = ['admin', 'main-barista', 'user-barista'];
+  if (!username || !password || !validRoles.includes(role)) {
+    return res.status(400).json({ error: 'Valid username, password, and role are required.' });
+  }
+  const users = readJsonFile(USERS_FILE, []);
+  if (users.some(u => u.username.toLowerCase() === username.trim().toLowerCase())) {
+    return res.status(400).json({ error: 'Username already exists.' });
+  }
+  const newUser = {
+    id: 'u_' + Date.now(),
+    username: username.trim(),
+    password: password,
+    role
+  };
+  users.push(newUser);
+  writeJsonFile(USERS_FILE, users);
+  res.status(201).json({ id: newUser.id, username: newUser.username, role: newUser.role });
+});
+
+app.delete('/api/users/:id', requireRole(['admin']), (req, res) => {
+  const { id } = req.params;
+  if (req.user.id === id) {
+    return res.status(400).json({ error: 'Cannot delete your own active admin account.' });
+  }
+  const users = readJsonFile(USERS_FILE, []);
+  const filtered = users.filter(u => u.id !== id);
+  writeJsonFile(USERS_FILE, filtered);
+  res.json({ success: true });
+});
+
 // Create HTTP and WebSocket Server
 const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
@@ -342,7 +427,7 @@ app.get('/api/menu', (req, res) => {
 });
 
 // POST Add new menu item
-app.post('/api/menu', (req, res) => {
+app.post('/api/menu', requireRole(['admin', 'main-barista']), (req, res) => {
   const { name, category, price, isVeg, isSpicy, isBestseller, desc, image, prepTime } = req.body;
   if (!name || !category || price === undefined) {
     return res.status(400).json({ error: 'Name, Category, and Price are required.' });
@@ -372,7 +457,7 @@ app.post('/api/menu', (req, res) => {
 });
 
 // PUT Edit menu item
-app.put('/api/menu/:id', (req, res) => {
+app.put('/api/menu/:id', requireRole(['admin', 'main-barista']), (req, res) => {
   const { id } = req.params;
   const { name, category, price, isVeg, isSpicy, isBestseller, isAvailable, desc, image, prepTime } = req.body;
   
@@ -404,7 +489,7 @@ app.put('/api/menu/:id', (req, res) => {
 });
 
 // PATCH Toggle stock availability (In Stock / Sold Out)
-app.patch('/api/menu/:id/toggle-stock', (req, res) => {
+app.patch('/api/menu/:id/toggle-stock', requireRole(['admin', 'main-barista', 'user-barista']), (req, res) => {
   const { id } = req.params;
   const menu = readJsonFile(MENU_FILE);
   const itemIndex = menu.findIndex(item => item.id === id);
@@ -420,7 +505,7 @@ app.patch('/api/menu/:id/toggle-stock', (req, res) => {
 });
 
 // DELETE a menu item
-app.delete('/api/menu/:id', (req, res) => {
+app.delete('/api/menu/:id', requireRole(['admin', 'main-barista']), (req, res) => {
   const { id } = req.params;
   const menu = readJsonFile(MENU_FILE);
   const filtered = menu.filter(item => item.id !== id);

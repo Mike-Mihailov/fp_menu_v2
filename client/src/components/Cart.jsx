@@ -50,7 +50,7 @@ export default function Cart({
     msg += `💰 *Grand Total:* €${grandTotal}\n`;
     if (instructions.trim()) {
       msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
-      msg += `📝 *Kitchen Note:* ${instructions.trim()}\n`;
+      msg += `📝 *Barista Note:* ${instructions.trim()}\n`;
     }
     msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
     msg += `⚡ Placed via QuickDine QR System`;
@@ -249,7 +249,7 @@ export default function Cart({
                 className="btn-kitchen-order"
               >
                 <span>🍳</span>
-                <span>{submitting ? 'Sending to Kitchen...' : 'Confirm Order & Send to Kitchen'}</span>
+                <span>{submitting ? 'Sending to Barista...' : 'Confirm Order & Send to Barista'}</span>
               </button>
 
               <button

@@ -132,8 +132,8 @@ export default function OrderStatus({ activeOrder, onClearOrder, onCallService }
 
   const getStepStatus = () => {
     const s = order?.status;
-    if (s === 'pending') return { step: 1, width: '18%', msg: 'Order received! Kitchen is preparing your ticket.' };
-    if (s === 'preparing') return { step: 2, width: '50%', msg: 'Chef is cooking your fresh dishes right now!' };
+    if (s === 'pending') return { step: 1, width: '18%', msg: 'Order received! Barista is preparing your order.' };
+    if (s === 'preparing') return { step: 2, width: '50%', msg: 'Barista is preparing your items right now!' };
     if (s === 'ready') return { step: 3, width: '85%', msg: 'Your food is cooked and ready for pickup/serving!' };
     if (s === 'completed') return { step: 4, width: '100%', msg: 'Order served. Thank you for dining with us!' };
     return { step: 1, width: '18%', msg: 'Processing your order...' };
@@ -157,8 +157,8 @@ export default function OrderStatus({ activeOrder, onClearOrder, onCallService }
 
         {/* Hero Status Pill */}
         <div className={`status-hero-pill ${order?.status}`}>
-          {order?.status === 'pending' && '🕒 Order Placed (Waiting for Kitchen)'}
-          {order?.status === 'preparing' && '🍳 Chef is Cooking'}
+          {order?.status === 'pending' && '🕒 Order Placed (Waiting for Barista)'}
+          {order?.status === 'preparing' && '☕ Barista is Preparing'}
           {order?.status === 'ready' && '🔔 Food is Ready!'}
           {order?.status === 'completed' && '✨ Order Served'}
         </div>
@@ -214,7 +214,7 @@ export default function OrderStatus({ activeOrder, onClearOrder, onCallService }
             <span>Food is Ready to Serve!</span>
           </div>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>
-            The chef has completed your dishes. Please collect your order or our waitstaff will serve it at Room {order?.tableNumber}.
+            The barista has completed your order. Please collect it at the bar or waitstaff will deliver it to Room {order?.tableNumber}.
           </p>
         </div>
       )}

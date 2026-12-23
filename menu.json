@@ -14,34 +14,6 @@
     "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=500&q=80"
   },
   {
-    "id": "m2",
-    "name": "Crispy Chicken 65",
-    "category": "Starters",
-    "price": 280,
-    "isVeg": false,
-    "isSpicy": true,
-    "isBestseller": true,
-    "rating": 4.9,
-    "prepTime": "10-12m",
-    "isAvailable": true,
-    "desc": "South Indian style spiced batter-fried chicken bites tossed with fresh curry leaves and garlic.",
-    "image": "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=500&q=80"
-  },
-  {
-    "id": "m3",
-    "name": "Golden Crispy Corn",
-    "category": "Starters",
-    "price": 180,
-    "isVeg": true,
-    "isSpicy": false,
-    "isBestseller": false,
-    "rating": 4.6,
-    "prepTime": "8-10m",
-    "isAvailable": true,
-    "desc": "Tender sweet corn tossed in crunch batter with fresh chopped bell peppers and chat masala.",
-    "image": "https://images.unsplash.com/photo-1534080391025-a77af6ebc160?w=500&q=80"
-  },
-  {
     "id": "m4",
     "name": "Classic Butter Chicken",
     "category": "Mains",
@@ -166,5 +138,19 @@
     "isAvailable": true,
     "desc": "Freshly squeezed key lime with chilled club soda and fresh mint leaves. Sweet or Salted.",
     "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=500&q=80"
+  },
+  {
+    "id": "m_1797987999905",
+    "name": "aasdasda",
+    "category": "Starters",
+    "price": 2,
+    "isVeg": true,
+    "isSpicy": false,
+    "isBestseller": false,
+    "rating": 4.8,
+    "prepTime": "10-15m",
+    "isAvailable": true,
+    "desc": "asdasd",
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80"
   }
 ]

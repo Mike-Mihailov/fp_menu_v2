@@ -166,7 +166,7 @@ export default function Menu({ menuItems, cart, onUpdateCart }) {
                 </div>
 
                 <p className="food-desc" title={item.desc}>
-                  {item.desc || 'Prepared fresh with chef curated spices and premium ingredients.'}
+                  {item.desc || 'Prepared fresh to order with premium ingredients.'}
                 </p>
 
                 <div className="food-card-footer">

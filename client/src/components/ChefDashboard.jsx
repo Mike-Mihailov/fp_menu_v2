@@ -37,7 +37,65 @@ function playStaffAudioAlert(type = 'order') {
   }
 }
 
-export default function ChefDashboard({ menuItems }) {
+export default function ChefDashboard({ menuItems, authUser, authToken, isAdminRoute }) {
+  const canEditMenu = authUser?.role === 'admin' || authUser?.role === 'main-barista';
+  const isAdmin = authUser?.role === 'admin';
+  const [staffUsers, setStaffUsers] = useState([]);
+  const [newUsername, setNewUsername] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [newRole, setNewRole] = useState('user-barista');
+  const [userMsg, setUserMsg] = useState('');
+
+  const authHeaders = {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${authToken || ''}`
+  };
+
+  const fetchStaffUsers = async () => {
+    if (!isAdmin) return;
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/users`, { headers: authHeaders });
+      if (res.ok) setStaffUsers(await res.json());
+    } catch {}
+  };
+
+  useEffect(() => {
+    if (isAdmin) fetchStaffUsers();
+  }, [isAdmin]);
+
+  const handleCreateUser = async (e) => {
+    e.preventDefault();
+    setUserMsg('');
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/users`, {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({ username: newUsername, password: newPassword, role: newRole })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setUserMsg(data.error || 'Failed to create user');
+        return;
+      }
+      setNewUsername('');
+      setNewPassword('');
+      setUserMsg('User created!');
+      fetchStaffUsers();
+    } catch {
+      setUserMsg('Network error');
+    }
+  };
+
+  const handleDeleteUser = async (id) => {
+    if (!window.confirm('Delete this staff user?')) return;
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/users/${id}`, {
+        method: 'DELETE',
+        headers: authHeaders
+      });
+      if (res.ok) fetchStaffUsers();
+    } catch {}
+  };
   const [orders, setOrders] = useState([]);
   const [activeTab, setActiveTab] = useState('live'); // 'live', 'menu', 'reports', 'qr-stand'
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -111,7 +169,7 @@ export default function ChefDashboard({ menuItems }) {
     try {
       const res = await fetch(`${BACKEND_URL}/api/orders/${orderId}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders,
         body: JSON.stringify({ status: newStatus })
       });
       if (res.ok) {
@@ -133,8 +191,7 @@ export default function ChefDashboard({ menuItems }) {
   const toggleItemStock = async (itemId) => {
     try {
       const res = await fetch(`${BACKEND_URL}/api/menu/${itemId}/toggle-stock`, {
-        method: 'PATCH'
-      });
+        method: 'PATCH', headers: authHeaders });
       if (res.ok) {
         // Dispatched via WS automatically
       }
@@ -166,7 +223,7 @@ export default function ChefDashboard({ menuItems }) {
     try {
       const res = await fetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders,
         body: JSON.stringify(bodyData)
       });
       if (res.ok) {
@@ -196,7 +253,7 @@ export default function ChefDashboard({ menuItems }) {
   const handleDeleteClick = async (itemId) => {
     if (!confirm('Are you sure you want to remove this dish from the menu?')) return;
     try {
-      await fetch(`${BACKEND_URL}/api/menu/${itemId}`, { method: 'DELETE' });
+      await fetch(`${BACKEND_URL}/api/menu/${itemId}`, { method: 'DELETE', headers: authHeaders });
     } catch (err) {
       console.error(err);
     }
@@ -241,7 +298,7 @@ export default function ChefDashboard({ menuItems }) {
             onClick={() => setActiveTab('live')} 
             className={`chef-tab-btn ${activeTab === 'live' ? 'active' : ''}`}
           >
-            <span>⚡ Kitchen KDS</span>
+            <span>☕ Barista Orders</span>
             <span style={{ background: 'rgba(0,0,0,0.3)', padding: '1px 7px', borderRadius: '10px', fontSize: '0.75rem' }}>
               {activeCount}
             </span>
@@ -261,12 +318,21 @@ export default function ChefDashboard({ menuItems }) {
             <span>📊 Sales Reports</span>
           </button>
 
-          <button 
-            onClick={() => setActiveTab('qr-stand')} 
+                    <button
+            onClick={() => setActiveTab('qr-stand')}
             className={`chef-tab-btn ${activeTab === 'qr-stand' ? 'active' : ''}`}
           >
             <span>🖨️ Room QR Stand</span>
           </button>
+
+          {isAdmin && (
+            <button
+              onClick={() => setActiveTab('users')}
+              className={`chef-tab-btn ${activeTab === 'users' ? 'active' : ''}`}
+            >
+              <span>👥 Staff & Users</span>
+            </button>
+          )}
         </div>
 
         <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
@@ -289,7 +355,7 @@ export default function ChefDashboard({ menuItems }) {
             }} 
             className="icon-btn"
             style={{ borderColor: soundEnabled ? 'var(--accent)' : 'var(--border-subtle)' }}
-            title="Toggle Kitchen Sound Alerts"
+            title="Toggle Barista Sound Alerts"
           >
             {soundEnabled ? '🔔 Sound: ON' : '🔕 Sound: OFF'}
           </button>
@@ -557,8 +623,9 @@ export default function ChefDashboard({ menuItems }) {
       {/* TAB 2: MENU MANAGER & LIVE STOCK CONTROL */}
       {/* ---------------------------------------------------- */}
       {activeTab === 'menu' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(320px, 1fr) 2fr', gap: '1.5rem' }}>
-          {/* Add / Edit Form */}
+        <div style={{ display: 'grid', gridTemplateColumns: canEditMenu ? 'minmax(320px, 1fr) 2fr' : '1fr', gap: '1.5rem' }}>
+          {/* Add / Edit Form (Hidden for user-barista) */}
+          {canEditMenu && (
           <div className="glass-panel" style={{ padding: '1.5rem', height: 'fit-content' }}>
             <h3 style={{ marginBottom: '1.25rem', fontFamily: 'var(--font-display)', fontSize: '1.2rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.5rem' }}>
               {editingItem ? '✏️ Edit Dish' : '➕ Add New Dish'}
@@ -692,6 +759,7 @@ export default function ChefDashboard({ menuItems }) {
               </div>
             </form>
           </div>
+          )}
 
           {/* Dishes List with Stock Toggle Switches */}
           <div className="glass-panel" style={{ padding: '1.5rem', maxHeight: '720px', overflowY: 'auto' }}>
@@ -754,20 +822,24 @@ export default function ChefDashboard({ menuItems }) {
                         {inStock ? '✓ In Stock' : '✕ Sold Out'}
                       </button>
 
-                      <button
-                        onClick={() => handleEditClick(item)}
-                        className="icon-btn"
-                        style={{ fontSize: '0.75rem', padding: '4px 8px' }}
-                      >
-                        Edit
-                      </button>
-                      <button
-                        onClick={() => handleDeleteClick(item.id)}
-                        className="icon-btn"
-                        style={{ fontSize: '0.75rem', padding: '4px 8px', color: 'var(--danger)' }}
-                      >
-                        Delete
-                      </button>
+                                            {canEditMenu && (
+                        <>
+                          <button
+                            onClick={() => handleEditClick(item)}
+                            className="icon-btn"
+                            style={{ fontSize: '0.75rem', padding: '4px 8px' }}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            onClick={() => handleDeleteClick(item.id)}
+                            className="icon-btn"
+                            style={{ fontSize: '0.75rem', padding: '4px 8px', color: 'var(--danger)' }}
+                          >
+                            Delete
+                          </button>
+                        </>
+                      )}
                     </div>
                   </div>
                 );
@@ -909,11 +981,98 @@ export default function ChefDashboard({ menuItems }) {
 
             <p className="qr-standee-inst">
               📱 <strong>Scan with Phone Camera</strong><br />
-              Browse Menu • Order Food • Instant Kitchen Sync
+              Browse Menu • Order Food • Instant Bar Sync
             </p>
 
             <div style={{ marginTop: '1.25rem', paddingTop: '0.8rem', borderTop: '1px solid #e2e8f0', fontSize: '0.75rem', color: '#94a3b8' }}>
               No App Download Required • Free High-Speed Dining Wi-Fi
+            </div>
+          </div>
+        </div>
+      )}
+      {/* ---------------------------------------------------- */}
+      {/* TAB 5: ADMIN USER MANAGEMENT */}
+      {/* ---------------------------------------------------- */}
+      {activeTab === 'users' && isAdmin && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(300px, 1fr) 2fr', gap: '1.5rem' }}>
+          <div className="glass-panel" style={{ padding: '1.5rem', height: 'fit-content' }}>
+            <h3 style={{ marginBottom: '1rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.5rem' }}>
+              ➕ Create Staff Account
+            </h3>
+            {userMsg && (
+              <div style={{ marginBottom: '0.85rem', padding: '0.55rem 0.75rem', borderRadius: '8px', background: 'rgba(245, 158, 11, 0.15)', color: 'var(--accent-light)', fontSize: '0.85rem' }}>
+                {userMsg}
+              </div>
+            )}
+            <form onSubmit={handleCreateUser} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+              <div>
+                <label style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.3rem' }}>
+                  Username
+                </label>
+                <input
+                  type="text"
+                  value={newUsername}
+                  onChange={(e) => setNewUsername(e.target.value)}
+                  placeholder="e.g. maria_bar"
+                  className="cart-input-field"
+                  required
+                />
+              </div>
+              <div>
+                <label style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.3rem' }}>
+                  Password
+                </label>
+                <input
+                  type="password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Enter password"
+                  className="cart-input-field"
+                  required
+                />
+              </div>
+              <div>
+                <label style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.3rem' }}>
+                  Role
+                </label>
+                <select
+                  value={newRole}
+                  onChange={(e) => setNewRole(e.target.value)}
+                  className="cart-input-field"
+                >
+                  <option value="user-barista">user-barista (Orders + Stock toggle only)</option>
+                  <option value="main-barista">main-barista (Orders + Add/Edit/Delete menu)</option>
+                  <option value="admin">admin (Full Owner Access + Manage Users)</option>
+                </select>
+              </div>
+              <button type="submit" className="btn-kitchen-order" style={{ padding: '0.75rem', marginTop: '0.25rem' }}>
+                + Create Account
+              </button>
+            </form>
+          </div>
+
+          <div className="glass-panel" style={{ padding: '1.5rem' }}>
+            <h3 style={{ marginBottom: '1rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '0.5rem' }}>
+              👥 Active Staff Accounts ({staffUsers.length})
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+              {staffUsers.map(u => (
+                <div key={u.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.85rem 1rem', background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)' }}>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>👤 {u.username}</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--accent-light)', marginTop: '0.15rem' }}>Role: {u.role}</div>
+                  </div>
+                  {u.id !== authUser?.id && (
+                    <button
+                      onClick={() => handleDeleteUser(u.id)}
+                      className="icon-btn"
+                      style={{ fontSize: '0.75rem', padding: '4px 10px', color: 'var(--danger)' }}
+                    >
+                      Delete
+                    </button>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>

@@ -39,7 +39,7 @@ export default function Simulator({ onStartSplitScreen, onOpenCustomer, onOpenCh
         QuickDine Pro
       </h1>
       <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '2rem' }}>
-        Modern QR Room Ordering, Instant Kitchen KDS & WhatsApp Sync
+        Modern QR Room Ordering, Instant Barista POS & WhatsApp Sync
       </p>
 
       {/* Table Selector */}
@@ -146,7 +146,7 @@ export default function Simulator({ onStartSplitScreen, onOpenCustomer, onOpenCh
             className="icon-btn"
             style={{ justifyContent: 'center', padding: '0.75rem' }}
           >
-            👨‍🍳 Kitchen Staff POS
+            ☕ Barista POS
           </button>
         </div>
       </div>
@@ -158,7 +158,7 @@ export default function Simulator({ onStartSplitScreen, onOpenCustomer, onOpenCh
         </h4>
         <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
           <li>
-            <strong>Split Screen Mode</strong>: Opens both Customer Phone & Kitchen Staff dashboards side-by-side in real-time.
+            <strong>Split Screen Mode</strong>: Opens both Customer Phone & Barista POS dashboards side-by-side in real-time.
           </li>
           <li>
             <strong>Phone Camera Scan</strong>: Scan the QR code above with any mobile camera (connected to Wi-Fi) to experience it like a real guest.

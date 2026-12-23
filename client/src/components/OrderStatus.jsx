@@ -42,8 +42,24 @@ export function playChimeSound() {
 
 export default function OrderStatus({ activeOrder, onClearOrder, onCallService }) {
   const [order, setOrder] = useState(activeOrder);
-  const [callingService, setCallingService] = useState(false);
+    const [callingService, setCallingService] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [serviceMessage, setServiceMessage] = useState('');
+
+  const handleCancelOrder = async () => {
+    if (!order?.id) return;
+    if (!window.confirm('Are you sure you want to cancel this order?')) return;
+    setCancelling(true);
+    try {
+      await fetch(`${BACKEND_URL}/api/orders/${order.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'cancelled', cancellationReason: 'Cancelled by guest' })
+      });
+    } catch {}
+    setCancelling(false);
+    onClearOrder();
+  };
   const soundPlayedRef = useRef(false);
 
   // Sync state and fetch latest from server
@@ -249,12 +265,7 @@ export default function OrderStatus({ activeOrder, onClearOrder, onCallService }
             <span>€{order.subtotal}</span>
           </div>
         )}
-        {order?.tax !== undefined && (
-          <div className="receipt-row" style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-            <span>GST (5%)</span>
-            <span>€{order.tax}</span>
-          </div>
-        )}
+        
 
         <div className="receipt-row" style={{ fontWeight: 800, fontSize: '1.05rem', marginTop: '0.4rem' }}>
           <span>Grand Total</span>
@@ -265,13 +276,20 @@ export default function OrderStatus({ activeOrder, onClearOrder, onCallService }
       {/* Action Controls */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
-          <button 
-            onClick={() => requestService('water')}
-            disabled={callingService}
+                    <button
+            onClick={handleCancelOrder}
+            disabled={cancelling || order?.status !== 'pending'}
             className="icon-btn"
-            style={{ justifyContent: 'center', padding: '0.65rem' }}
+            style={{
+              justifyContent: 'center',
+              padding: '0.65rem',
+              background: order?.status === 'pending' ? 'rgba(244, 63, 94, 0.15)' : undefined,
+              borderColor: order?.status === 'pending' ? 'var(--danger)' : undefined,
+              color: order?.status === 'pending' ? 'var(--danger)' : 'var(--text-muted)',
+              opacity: order?.status === 'pending' ? 1 : 0.5
+            }}
           >
-            💧 Request Water
+            {cancelling ? 'Cancelling...' : '✕ Cancel Order'}
           </button>
           <button 
             onClick={() => requestService('waiter')}

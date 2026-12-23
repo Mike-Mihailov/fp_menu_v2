@@ -602,7 +602,8 @@ app.patch('/api/orders/:id', (req, res) => {
 // POST Call Waiter / Service Assistance
 app.post('/api/service-call', (req, res) => {
   const { tableNumber, type, note } = req.body;
-  if (!tableNumber) return res.status(400).json({ error: 'Table number required' });
+  if (!tableNumber) return res.status(400).json({ error: 'Room number required' });
+  if (type && type !== 'waiter') return res.status(400).json({ error: 'Invalid service call type' });
 
   const serviceAlert = {
     id: `srv_${Date.now()}`,

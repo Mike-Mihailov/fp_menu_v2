@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 
 const CATEGORIES = [
   { id: 'All', label: 'All Items', icon: '🍽️' },
@@ -162,7 +162,7 @@ export default function Menu({ menuItems, cart, onUpdateCart }) {
               <div className="food-card-body">
                 <div className="food-card-header">
                   <h3 className="food-title">{item.name}</h3>
-                  <span className="food-price">₹{item.price}</span>
+                  <span className="food-price">€{item.price}</span>
                 </div>
 
                 <p className="food-desc" title={item.desc}>

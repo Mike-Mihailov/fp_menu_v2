@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { BACKEND_URL } from '../config';
 
 const QUICK_INSTRUCTIONS = [
@@ -24,7 +24,7 @@ export default function Cart({
 
   // Subtotal and GST calculation (5% standard restaurant GST)
   const itemTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  const gstAmount = Math.round(itemTotal * 0.05);
+  const gstAmount = 0;
   const grandTotal = itemTotal + gstAmount;
 
   const handleAddInstructionChip = (chipText) => {
@@ -36,7 +36,7 @@ export default function Cart({
   };
 
   const generateWhatsAppLink = (orderId, targetPhone = '919876543210') => {
-    let itemsText = cart.map(item => `  • ${item.qty}x ${item.name} - ₹${item.price * item.qty}`).join('\n');
+    let itemsText = cart.map(item => `  • ${item.qty}x ${item.name} - €${item.price * item.qty}`).join('\n');
     let msg = `🔔 *NEW HOTEL ORDER - TABLE ${tableNumber}*\n`;
     msg += `🆔 *Order Ref:* #${orderId.slice(-6).toUpperCase()}\n`;
     msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
@@ -46,9 +46,8 @@ export default function Cart({
     }
     msg += `🍽️ *Items Ordered:*\n${itemsText}\n`;
     msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
-    msg += `💵 *Subtotal:* ₹${itemTotal}\n`;
-    msg += `🧾 *GST (5%):* ₹${gstAmount}\n`;
-    msg += `💰 *Grand Total:* ₹${grandTotal}\n`;
+    msg += `💵 *Subtotal:* €${itemTotal}\n`;
+    msg += `💰 *Grand Total:* €${grandTotal}\n`;
     if (instructions.trim()) {
       msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
       msg += `📝 *Kitchen Note:* ${instructions.trim()}\n`;
@@ -144,7 +143,7 @@ export default function Cart({
               <div key={item.id} className="cart-item-row">
                 <div className="cart-item-details">
                   <h4>{item.name}</h4>
-                  <p>₹{item.price} &times; {item.qty} = <strong>₹{item.price * item.qty}</strong></p>
+                  <p>€{item.price} &times; {item.qty} = <strong>€{item.price * item.qty}</strong></p>
                 </div>
 
                 <div className="qty-counter-pill">
@@ -234,15 +233,12 @@ export default function Cart({
             <div className="bill-details">
               <div className="bill-row">
                 <span>Items Subtotal</span>
-                <span>₹{itemTotal}</span>
+                <span>€{itemTotal}</span>
               </div>
-              <div className="bill-row">
-                <span>Restaurant GST (5%)</span>
-                <span>₹{gstAmount}</span>
-              </div>
+              
               <div className="bill-row total-row">
                 <span>To Pay</span>
-                <span className="bill-total-price">₹{grandTotal}</span>
+                <span className="bill-total-price">€{grandTotal}</span>
               </div>
             </div>
 

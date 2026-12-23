@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+﻿import React, { useEffect, useState, useRef } from 'react';
 import { BACKEND_URL } from '../config';
 
 // Safe Web Audio chime synthesizer
@@ -236,7 +236,7 @@ export default function OrderStatus({ activeOrder, onClearOrder, onCallService }
               <strong style={{ color: 'var(--accent-light)' }}>{item.qty}x</strong> {item.name}
             </span>
             <span style={{ color: 'var(--text-secondary)' }}>
-              ₹{item.price * item.qty}
+              €{item.price * item.qty}
             </span>
           </div>
         ))}
@@ -246,19 +246,19 @@ export default function OrderStatus({ activeOrder, onClearOrder, onCallService }
         {order?.subtotal && (
           <div className="receipt-row" style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             <span>Subtotal</span>
-            <span>₹{order.subtotal}</span>
+            <span>€{order.subtotal}</span>
           </div>
         )}
         {order?.tax !== undefined && (
           <div className="receipt-row" style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             <span>GST (5%)</span>
-            <span>₹{order.tax}</span>
+            <span>€{order.tax}</span>
           </div>
         )}
 
         <div className="receipt-row" style={{ fontWeight: 800, fontSize: '1.05rem', marginTop: '0.4rem' }}>
           <span>Grand Total</span>
-          <span style={{ color: 'var(--accent-light)' }}>₹{order?.totalAmount}</span>
+          <span style={{ color: 'var(--accent-light)' }}>€{order?.totalAmount}</span>
         </div>
       </div>
 

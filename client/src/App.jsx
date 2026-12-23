@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import Simulator from './components/Simulator';
 import Menu from './components/Menu';
 import Cart from './components/Cart';
@@ -304,7 +304,7 @@ export default function App() {
             <div className="floating-cart-info">
               <span className="floating-cart-badge">{totalCartCount}</span>
               <div>
-                <div className="floating-cart-total">₹{totalCartPrice}</div>
+                <div className="floating-cart-total">€{totalCartPrice}</div>
                 <div className="floating-cart-subtext">{totalCartCount} item(s) selected</div>
               </div>
             </div>

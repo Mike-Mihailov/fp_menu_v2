@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+﻿import React, { useEffect, useState, useRef } from 'react';
 import { BACKEND_URL } from '../config';
 
 // Safe Web Audio chime for Kitchen Staff
@@ -348,7 +348,7 @@ export default function ChefDashboard({ menuItems }) {
               <span className="stat-box-lbl">Orders Served</span>
             </div>
             <div className="stat-box">
-              <span className="stat-box-val">₹{totalSales}</span>
+              <span className="stat-box-val">€{totalSales}</span>
               <span className="stat-box-lbl">Today's Sales</span>
             </div>
             <div className="stat-box" style={{ cursor: 'pointer' }} onClick={() => playStaffAudioAlert('order')}>
@@ -393,7 +393,7 @@ export default function ChefDashboard({ menuItems }) {
                               <span className="kds-item-qty">{item.qty}x</span>
                               {item.name}
                             </span>
-                            <span style={{ color: 'var(--text-muted)' }}>₹{item.price * item.qty}</span>
+                            <span style={{ color: 'var(--text-muted)' }}>€{item.price * item.qty}</span>
                           </div>
                         ))}
                       </div>
@@ -406,7 +406,7 @@ export default function ChefDashboard({ menuItems }) {
 
                       <div className="kds-actions-row">
                         <span style={{ fontWeight: 800, color: 'var(--text-primary)' }}>
-                          ₹{order.totalAmount}
+                          €{order.totalAmount}
                         </span>
                         <button
                           onClick={() => updateOrderStatus(order.id, 'preparing')}
@@ -599,7 +599,7 @@ export default function ChefDashboard({ menuItems }) {
 
                 <div>
                   <label style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.3rem' }}>
-                    Price (₹)
+                    Price (€)
                   </label>
                   <input
                     type="number"
@@ -732,7 +732,7 @@ export default function ChefDashboard({ menuItems }) {
                             {item.isVeg ? '🟢 Veg' : '🔴 Non-Veg'}
                           </span>
                           <span style={{ color: 'var(--text-muted)' }}>•</span>
-                          <span style={{ color: 'var(--accent-light)', fontWeight: 700 }}>₹{item.price}</span>
+                          <span style={{ color: 'var(--accent-light)', fontWeight: 700 }}>€{item.price}</span>
                           <span style={{ color: 'var(--text-muted)' }}>({item.category})</span>
                         </div>
                       </div>
@@ -788,12 +788,12 @@ export default function ChefDashboard({ menuItems }) {
               <span className="stat-box-lbl">Total Completed Orders</span>
             </div>
             <div className="stat-box">
-              <span className="stat-box-val">₹{totalSales}</span>
+              <span className="stat-box-val">€{totalSales}</span>
               <span className="stat-box-lbl">Total Gross Revenue</span>
             </div>
             <div className="stat-box">
               <span className="stat-box-val">
-                ₹{servedCount > 0 ? Math.round(totalSales / servedCount) : 0}
+                €{servedCount > 0 ? Math.round(totalSales / servedCount) : 0}
               </span>
               <span className="stat-box-lbl">Average Ticket Size</span>
             </div>
@@ -848,7 +848,7 @@ export default function ChefDashboard({ menuItems }) {
 
                   <div style={{ textAlign: 'right' }}>
                     <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--success-light)' }}>
-                      + ₹{order.totalAmount}
+                      + €{order.totalAmount}
                     </div>
                   </div>
                 </div>

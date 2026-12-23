@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
@@ -46,7 +46,7 @@ const defaultSettings = {
   tagline: 'Fresh Flavors, Served Fast',
   whatsappNumber: '919876543210',
   currency: '₹',
-  taxRate: 5, // 5% GST
+  taxRate: 0,
   serviceChargeRate: 0,
   enableAudio: true,
   estimatedPrepTimeMins: 15

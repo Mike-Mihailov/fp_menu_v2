@@ -1,9 +1,9 @@
 services:
-  quickdine:
+  quickdine-app:
     build: .
     container_name: quickdine-app
     ports:
-      - "8080:5000"
+      - "7000:5000"
     volumes:
       - ./menu.json:/app/menu.json
       - ./settings.json:/app/settings.json

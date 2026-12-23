@@ -17,12 +17,7 @@ export default function Simulator({ onStartSplitScreen, onOpenCustomer, onOpenCh
       .catch(err => console.warn('IP fetch error:', err));
   }, []);
 
-  const getCustomerUrl = (ipAddress) => {
-    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-      return `http://${ipAddress}:${port}/?room=${tableNumber}`;
-    }
-    return `${window.location.origin}/?room=${tableNumber}`;
-  };
+  const getCustomerUrl = () => window.location.origin;
 
   const currentCustomerUrl = getCustomerUrl(localIp);
 

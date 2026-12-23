@@ -7,8 +7,9 @@ import ChefDashboard from './components/ChefDashboard';
 import { BACKEND_URL, WS_URL } from './config';
 
 export default function App() {
-  const [view, setView] = useState('simulator'); // 'simulator', 'customer', 'chef', 'split-screen'
+  const [view, setView] = useState('room-entry'); // 'simulator', 'customer', 'chef', 'split-screen'
   const [tableNumber, setTableNumber] = useState('5');
+  const [roomInput, setRoomInput] = useState('');
   const [menuItems, setMenuItems] = useState([]);
   
   // Persistent Cart state
@@ -76,6 +77,10 @@ export default function App() {
       setView('customer');
     } else if (path === '/chef') {
       setView('chef');
+    } else if (path === '/simulator') {
+      setView('simulator');
+    } else {
+      setView('room-entry');
     }
 
     // Verify active order status on boot
@@ -414,13 +419,87 @@ export default function App() {
     return <div className="main-content">{renderChefView()}</div>;
   }
 
+    if (view === 'simulator') {
+    return (
+      <div className="main-content">
+        <Simulator
+          onStartSplitScreen={handleStartSplitScreen}
+          onOpenCustomer={handleOpenCustomer}
+          onOpenChef={handleOpenChef}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="main-content">
-      <Simulator
-        onStartSplitScreen={handleStartSplitScreen}
-        onOpenCustomer={handleOpenCustomer}
-        onOpenChef={handleOpenChef}
-      />
+    <div className="main-content" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem' }}>
+      <div style={{
+        width: '100%',
+        maxWidth: '420px',
+        background: 'rgba(24, 22, 20, 0.85)',
+        backdropFilter: 'blur(16px)',
+        border: '1px solid rgba(245, 158, 11, 0.25)',
+        borderRadius: '24px',
+        padding: '2.25rem 1.75rem',
+        textAlign: 'center',
+        boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)'
+      }}>
+        <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>🛎️</div>
+        <h1 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '0.5rem', color: '#fff' }}>
+          Welcome
+        </h1>
+        <p style={{ color: '#a1a1aa', fontSize: '0.95rem', marginBottom: '1.75rem' }}>
+          Please enter your room number to browse the menu and place your order.
+        </p>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const cleanRoom = roomInput.trim();
+            if (!cleanRoom) return;
+            setTableNumber(cleanRoom);
+            window.history.pushState({}, '', '/?room=' + encodeURIComponent(cleanRoom));
+            setView('customer');
+          }}
+        >
+          <input
+            type="text"
+            value={roomInput}
+            onChange={(e) => setRoomInput(e.target.value)}
+            placeholder="e.g. 104"
+            autoFocus
+            required
+            style={{
+              width: '100%',
+              padding: '0.95rem 1rem',
+              fontSize: '1.15rem',
+              textAlign: 'center',
+              fontWeight: 600,
+              borderRadius: '14px',
+              border: '1px solid rgba(255, 255, 255, 0.15)',
+              background: 'rgba(15, 14, 12, 0.9)',
+              color: '#fff',
+              marginBottom: '1rem',
+              outline: 'none'
+            }}
+          />
+          <button
+            type="submit"
+            style={{
+              width: '100%',
+              padding: '0.95rem',
+              fontSize: '1rem',
+              fontWeight: 700,
+              borderRadius: '14px',
+              border: 'none',
+              background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+              color: '#0f0e0c',
+              cursor: 'pointer'
+            }}
+          >
+            Continue to Menu →
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

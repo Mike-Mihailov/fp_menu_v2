@@ -37,7 +37,7 @@ export default function Cart({
 
   const generateWhatsAppLink = (orderId, targetPhone = '919876543210') => {
     let itemsText = cart.map(item => `  • ${item.qty}x ${item.name} - €${item.price * item.qty}`).join('\n');
-    let msg = `🔔 *NEW HOTEL ORDER - TABLE ${tableNumber}*\n`;
+    let msg = `🔔 *NEW HOTEL ORDER - ROOM ${tableNumber}*\n`;
     msg += `🆔 *Order Ref:* #${orderId.slice(-6).toUpperCase()}\n`;
     msg += `━━━━━━━━━━━━━━━━━━━━━\n`;
     msg += `👤 *Customer:* ${customerName.trim() || 'Guest'}\n`;
@@ -122,7 +122,7 @@ export default function Cart({
           <div className="cart-title-row">
             <h2 className="cart-title">Your Order</h2>
             <span className="nav-table-badge" style={{ fontSize: '0.8rem', padding: '2px 8px' }}>
-              📍 Table {tableNumber}
+              📍 Room {tableNumber}
             </span>
           </div>
           <button className="close-btn" onClick={onClose} aria-label="Close cart">

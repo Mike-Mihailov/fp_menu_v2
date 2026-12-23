@@ -265,7 +265,7 @@ export default function ChefDashboard({ menuItems }) {
             onClick={() => setActiveTab('qr-stand')} 
             className={`chef-tab-btn ${activeTab === 'qr-stand' ? 'active' : ''}`}
           >
-            <span>🖨️ Table QR Stand</span>
+            <span>🖨️ Room QR Stand</span>
           </button>
         </div>
 
@@ -316,7 +316,7 @@ export default function ChefDashboard({ menuItems }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                 <span style={{ fontSize: '1.25rem' }}>🛎️</span>
                 <div>
-                  <strong style={{ color: 'var(--accent-light)' }}>Table {alert.tableNumber}</strong> requires assistance: 
+                  <strong style={{ color: 'var(--accent-light)' }}>Room {alert.tableNumber}</strong> requires assistance: 
                   <span style={{ textTransform: 'capitalize', fontWeight: 600, marginLeft: '0.3rem' }}>{alert.type}</span>
                   {alert.note && <span style={{ color: 'var(--text-secondary)', marginLeft: '0.5rem' }}>({alert.note})</span>}
                 </div>
@@ -376,7 +376,7 @@ export default function ChefDashboard({ menuItems }) {
                   return (
                     <div key={order.id} className="kds-card">
                       <div className="kds-card-head">
-                        <span className="kds-table-badge">Table {order.tableNumber}</span>
+                        <span className="kds-table-badge">Room {order.tableNumber}</span>
                         <span className={`kds-timer ${timeInfo.alertLevel}`}>
                           {timeInfo.text}
                         </span>
@@ -445,7 +445,7 @@ export default function ChefDashboard({ menuItems }) {
                   return (
                     <div key={order.id} className="kds-card" style={{ borderLeft: '3px solid var(--info)' }}>
                       <div className="kds-card-head">
-                        <span className="kds-table-badge">Table {order.tableNumber}</span>
+                        <span className="kds-table-badge">Room {order.tableNumber}</span>
                         <span className={`kds-timer ${timeInfo.alertLevel}`}>
                           {timeInfo.text}
                         </span>
@@ -509,7 +509,7 @@ export default function ChefDashboard({ menuItems }) {
                 {readyOrders.map(order => (
                   <div key={order.id} className="kds-card" style={{ borderLeft: '3px solid var(--success)' }}>
                     <div className="kds-card-head">
-                      <span className="kds-table-badge">Table {order.tableNumber}</span>
+                      <span className="kds-table-badge">Room {order.tableNumber}</span>
                       <span className="pill-badge" style={{ background: 'rgba(16, 185, 129, 0.2)', color: 'var(--success-light)' }}>
                         Ready
                       </span>
@@ -828,7 +828,7 @@ export default function ChefDashboard({ menuItems }) {
                   <div>
                     <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
                       <strong style={{ color: 'var(--accent-light)', fontSize: '1rem' }}>
-                        Table {order.tableNumber}
+                        Room {order.tableNumber}
                       </strong>
                       <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                         {new Date(order.updatedAt).toLocaleTimeString()}
@@ -865,12 +865,12 @@ export default function ChefDashboard({ menuItems }) {
       )}
 
       {/* ---------------------------------------------------- */}
-      {/* TAB 4: TABLE QR STANDEE PRINTABLE GENERATOR */}
+      {/* TAB 4: Room QR StandEE PRINTABLE GENERATOR */}
       {/* ---------------------------------------------------- */}
       {activeTab === 'qr-stand' && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem' }}>
           <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-            <label style={{ fontWeight: 700 }}>Select Table Number:</label>
+            <label style={{ fontWeight: 700 }}>Select Room Number:</label>
             <input
               type="number"
               min="1"
@@ -894,15 +894,15 @@ export default function ChefDashboard({ menuItems }) {
             </p>
 
             <div className="qr-standee-table-box">
-              TABLE NO. {standTable}
+              ROOM NO. {standTable}
             </div>
 
             <div className="qr-standee-code-wrap">
               <img
                 src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=0f0e0c&data=${encodeURIComponent(
-                  `${window.location.origin}/?table=${standTable}`
+                  `${window.location.origin}/?room=${standTable}`
                 )}`}
-                alt={`Table ${standTable} QR`}
+                alt={`Room ${standTable} QR`}
                 style={{ width: 180, height: 180, display: 'block' }}
               />
             </div>

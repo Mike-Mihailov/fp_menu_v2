@@ -68,7 +68,7 @@ export default function App() {
     fetchMenu();
 
     const params = new URLSearchParams(window.location.search);
-    const tableParam = params.get('table');
+    const tableParam = params.get('room');
     const path = window.location.pathname;
 
     if (tableParam) {
@@ -193,7 +193,7 @@ export default function App() {
   };
 
   const handleOpenCustomer = (num) => {
-    window.open(`/?table=${num}`, '_blank');
+    window.open(`/?room=${num}`, '_blank');
   };
 
   const handleOpenChef = () => {
@@ -213,7 +213,7 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tableNumber, type, note: 'Quick assistance button' })
       });
-      alert(`Service notified! Waiter is on the way to Table ${tableNumber}.`);
+      alert(`Service notified! Waiter is on the way to Room ${tableNumber}.`);
     } catch {
       alert('Could not notify staff.');
     }
@@ -241,7 +241,7 @@ export default function App() {
         <header className="modern-navbar">
           <div className="nav-brand-group">
             <span className="nav-table-badge">
-              📍 Table {tableNumber}
+              📍 Room {tableNumber}
             </span>
             <span className="nav-rest-name">The Grand Gourmet</span>
           </div>
@@ -265,7 +265,7 @@ export default function App() {
         <div className="hero-banner">
           <div className="hero-header-row">
             <div>
-              <h1 className="hero-title">Welcome to Table {tableNumber}</h1>
+              <h1 className="hero-title">Welcome to Room {tableNumber}</h1>
               <p className="hero-subtitle">
                 <span>Select your meal, customize & order directly from your mobile.</span>
               </p>
@@ -273,7 +273,7 @@ export default function App() {
           </div>
           <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.85rem', flexWrap: 'wrap' }}>
             <span className="hero-tag gold">⚡ Instant Kitchen Sync</span>
-            <span className="hero-tag">🍽️ Table QR Service</span>
+            <span className="hero-tag">🍽️ Room QR Service</span>
             <span className="hero-tag">💬 WhatsApp Receipts</span>
           </div>
         </div>
@@ -289,7 +289,7 @@ export default function App() {
         <button 
           onClick={() => handleQuickServiceRequest('waiter')}
           className="service-call-btn"
-          title="Call Waiter to Table"
+          title="Call Waiter to Room"
         >
           <span>🛎️</span>
           <span>Call Waiter</span>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { BACKEND_URL } from '../config';
 
 export default function Simulator({ onStartSplitScreen, onOpenCustomer, onOpenChef }) {
@@ -19,9 +19,9 @@ export default function Simulator({ onStartSplitScreen, onOpenCustomer, onOpenCh
 
   const getCustomerUrl = (ipAddress) => {
     if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-      return `http://${ipAddress}:${port}/?table=${tableNumber}`;
+      return `http://${ipAddress}:${port}/?room=${tableNumber}`;
     }
-    return `${window.location.origin}/?table=${tableNumber}`;
+    return `${window.location.origin}/?room=${tableNumber}`;
   };
 
   const currentCustomerUrl = getCustomerUrl(localIp);
@@ -44,13 +44,13 @@ export default function Simulator({ onStartSplitScreen, onOpenCustomer, onOpenCh
         QuickDine Pro
       </h1>
       <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '2rem' }}>
-        Modern QR Table Ordering, Instant Kitchen KDS & WhatsApp Sync
+        Modern QR Room Ordering, Instant Kitchen KDS & WhatsApp Sync
       </p>
 
       {/* Table Selector */}
       <div style={{ maxWidth: '320px', margin: '0 auto 1.75rem auto' }}>
         <label style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', display: 'block', marginBottom: '0.5rem' }}>
-          Table Number (Mese ka Number)
+          Room Number
         </label>
         <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
           {['1', '3', '5', '8', '12'].map(num => (
@@ -96,7 +96,7 @@ export default function Simulator({ onStartSplitScreen, onOpenCustomer, onOpenCh
         >
           <img 
             src={qrCodeUrl} 
-            alt={`QR Code for Table ${tableNumber}`} 
+            alt={`QR Code for Room ${tableNumber}`} 
             style={{ width: '200px', height: '200px', display: 'block' }} 
           />
         </div>

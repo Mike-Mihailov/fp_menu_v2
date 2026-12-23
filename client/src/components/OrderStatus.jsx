@@ -120,7 +120,7 @@ export default function OrderStatus({ activeOrder, onClearOrder, onCallService }
         })
       });
       if (res.ok) {
-        setServiceMessage(`Staff notified! Someone is coming to Table ${order?.tableNumber}.`);
+        setServiceMessage(`Staff notified! Someone is coming to Room ${order?.tableNumber}.`);
         setTimeout(() => setServiceMessage(''), 6000);
       }
     } catch (e) {
@@ -146,7 +146,7 @@ export default function OrderStatus({ activeOrder, onClearOrder, onCallService }
       {/* Header */}
       <div className="tracker-header">
         <span className="nav-table-badge">
-          📍 Table {order?.tableNumber}
+          📍 Room {order?.tableNumber}
         </span>
         <h2 className="tracker-title" style={{ marginTop: '0.6rem' }}>
           Live Order Status
@@ -214,7 +214,7 @@ export default function OrderStatus({ activeOrder, onClearOrder, onCallService }
             <span>Food is Ready to Serve!</span>
           </div>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>
-            The chef has completed your dishes. Please collect your order or our waitstaff will serve it at Table {order?.tableNumber}.
+            The chef has completed your dishes. Please collect your order or our waitstaff will serve it at Room {order?.tableNumber}.
           </p>
         </div>
       )}

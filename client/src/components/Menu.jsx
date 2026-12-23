@@ -1,11 +1,15 @@
 ﻿import React, { useState } from 'react';
 
 const CATEGORIES = [
-  { id: 'All', label: 'All Items', icon: '🍽️' },
-  { id: 'Starters', label: 'Starters', icon: '🥟' },
-  { id: 'Mains', label: 'Main Course', icon: '🍛' },
-  { id: 'Desserts', label: 'Desserts', icon: '🍨' },
-  { id: 'Beverages', label: 'Beverages', icon: '🥤' }
+    { id: 'All', label: 'All Items', icon: '🍸' },
+  { id: 'Cocktails', label: 'Cocktails', icon: '🍹' },
+  { id: 'Whiskey', label: 'Whiskey', icon: '🥃' },
+  { id: 'Spirits', label: 'Spirits', icon: '🍾' },
+  { id: 'Shots', label: 'Liquors & Shots', icon: '🥂' },
+  { id: 'Hot Drinks', label: 'Hot Drinks', icon: '☕' },
+  { id: 'Fresh & Soft', label: 'Fresh & Soft', icon: '🥤' },
+  { id: 'Beer', label: 'Beer', icon: '🍺' },
+  { id: 'Snacks', label: 'Snacks', icon: '🥜' }
 ];
 
 export default function Menu({ menuItems, cart, onUpdateCart }) {
@@ -50,7 +54,7 @@ export default function Menu({ menuItems, cart, onUpdateCart }) {
             <span className="search-icon">🔍</span>
             <input
               type="text"
-              placeholder="Search delicious dishes, drinks, desserts..."
+              placeholder="Search cocktails, whiskey, coffee, drinks..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="modern-search-input"

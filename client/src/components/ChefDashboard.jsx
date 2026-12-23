@@ -104,7 +104,7 @@ export default function ChefDashboard({ menuItems, authUser, authToken, isAdminR
   // Menu Editor state
   const [editingItem, setEditingItem] = useState(null);
   const [name, setName] = useState('');
-  const [category, setCategory] = useState('Starters');
+  const [category, setCategory] = useState('Cocktails');
   const [price, setPrice] = useState('');
   const [isVeg, setIsVeg] = useState(true);
   const [isSpicy, setIsSpicy] = useState(false);
@@ -262,7 +262,7 @@ export default function ChefDashboard({ menuItems, authUser, authToken, isAdminR
   const resetMenuForm = () => {
     setEditingItem(null);
     setName('');
-    setCategory('Starters');
+    setCategory('Cocktails');
     setPrice('');
     setIsVeg(true);
     setIsSpicy(false);
@@ -657,10 +657,14 @@ export default function ChefDashboard({ menuItems, authUser, authToken, isAdminR
                     className="cart-input-field"
                     style={{ background: 'var(--bg-surface)' }}
                   >
-                    <option value="Starters">Starters</option>
-                    <option value="Mains">Mains</option>
-                    <option value="Desserts">Desserts</option>
-                    <option value="Beverages">Beverages</option>
+                                        <option value="Cocktails">Cocktails</option>
+                    <option value="Whiskey">Whiskey</option>
+                    <option value="Spirits">Spirits</option>
+                    <option value="Shots">Liquors & Shots</option>
+                    <option value="Hot Drinks">Hot Drinks</option>
+                    <option value="Fresh & Soft">Fresh & Soft</option>
+                    <option value="Beer">Beer</option>
+                    <option value="Snacks">Snacks</option>
                   </select>
                 </div>
 
